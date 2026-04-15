@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCM Computer Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FBF7F0;
+    --cream-dark: #F3EDE2;
+    --gold: #B8860B;
+    --gold-light: #D4A843;
+    --gold-soft: #E8D5A3;
+    --gold-bg: rgba(184,134,11,0.06);
+    --gold-bg2: rgba(184,134,11,0.10);
+    --brown: #5C4033;
+    --brown-light: #7A6352;
+    --brown-muted: #9C8B7C;
+    --text: #3D3028;
+    --text-light: #7A6E63;
+    --text-muted: #A89E94;
+    --white: #FFFFFF;
+    --green: #2E7D4F;
+    --green-bg: rgba(46,125,79,0.08);
+    --green-border: rgba(46,125,79,0.18);
+    --blue: #3B6FA0;
+    --blue-bg: rgba(59,111,160,0.08);
+    --blue-border: rgba(59,111,160,0.18);
+    --amber: #A67C2E;
+    --amber-bg: rgba(166,124,46,0.08);
+    --amber-border: rgba(166,124,46,0.18);
+    --red: #A63D2E;
+    --red-bg: rgba(166,61,46,0.08);
+    --red-border: rgba(166,61,46,0.18);
+    --shadow: 0 1px 3px rgba(92,64,51,0.04), 0 4px 16px rgba(92,64,51,0.03);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 18px 24px;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .hdr { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; }
+  .logo h1 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: var(--brown); }
+  .logo p { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+  .dl-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 18px; border-radius: 8px;
+    border: 1px solid var(--cream-dark); background: var(--white);
+    color: var(--brown-light); font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .dl-btn:hover { border-color: var(--gold-soft); color: var(--gold); }
+  .dl-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 24px 60px; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 6px; margin-bottom: 28px; }
+  .tab {
+    padding: 8px 20px; border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+    border: 1px solid var(--cream-dark); background: var(--white);
+    color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+  }
+  .tab:hover { color: var(--brown-light); border-color: var(--gold-soft); }
+  .tab.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 24px; }
+  .card {
+    background: var(--white); border: 1px solid var(--cream-dark);
+    border-radius: var(--radius); padding: 22px 20px;
+    box-shadow: var(--shadow); transition: box-shadow 0.25s;
+  }
+  .card:hover { box-shadow: 0 2px 8px rgba(92,64,51,0.07); }
+  .card-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 8px; }
+  .card-val { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; line-height: 1; }
+  .card-sub { font-size: 12px; color: var(--text-light); margin-top: 6px; }
+
+  /* SAVINGS */
+  .sav {
+    background: var(--white); border: 1px solid var(--green-border);
+    border-left: 4px solid var(--green); border-radius: var(--radius);
+    padding: 24px 28px; margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px; box-shadow: var(--shadow);
+  }
+  .sav-amt { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; color: var(--green); }
+  .sav-cols { display: flex; gap: 32px; flex-wrap: wrap; }
+  .sav-col { text-align: center; }
+  .sav-col small { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px; }
+  .sav-col span { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; }
+
+  /* SCENARIO */
+  .scn {
+    background: var(--white); border: 1px solid var(--cream-dark);
+    border-radius: var(--radius); padding: 24px; margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .scn-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .stitle { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: var(--brown); }
+  .sdesc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .tog { display: flex; background: var(--cream); border-radius: 10px; padding: 3px; border: 1px solid var(--cream-dark); }
+  .tog button {
+    padding: 8px 22px; border-radius: 8px;
+    font-size: 12px; font-weight: 600; border: none;
+    background: transparent; color: var(--text-muted);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tog button.on { background: var(--white); color: var(--gold); box-shadow: 0 1px 4px rgba(92,64,51,0.06); }
+  .sc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  .sc-box { border-radius: 12px; padding: 20px; text-align: center; }
+  .sc-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
+  .sc-val { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; }
+  .sc-sub { font-size: 11px; margin-top: 6px; }
+
+  /* TABLE */
+  .tbl-wrap {
+    background: var(--white); border: 1px solid var(--cream-dark);
+    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .tbl-top { padding: 20px 24px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .srch { position: relative; }
+  .srch svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; stroke: var(--text-muted); fill: none; stroke-width: 2; }
+  .srch input {
+    padding: 8px 14px 8px 34px; border: 1px solid var(--cream-dark);
+    border-radius: 8px; font-size: 12px; color: var(--text);
+    background: var(--cream); outline: none; width: 220px; transition: border-color 0.2s;
+  }
+  .srch input:focus { border-color: var(--gold-soft); }
+  .srch input::placeholder { color: var(--text-muted); }
+
+  .legend { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 0 24px 14px; }
+  .leg { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-light); }
+  .ldot { width: 8px; height: 8px; border-radius: 50%; }
+
+  .pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 0 24px 16px; }
+  .pills-lbl { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-right: 4px; }
+  .pill {
+    padding: 5px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 500;
+    border: 1px solid var(--cream-dark); background: var(--white);
+    color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--gold-soft); color: var(--brown-light); }
+  .pill.on { background: var(--gold-bg2); border-color: var(--gold-soft); color: var(--gold); }
+
+  .tscroll { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    padding: 12px 16px; text-align: left;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--text-muted);
+    background: var(--cream); border-bottom: 1px solid var(--cream-dark);
+    position: sticky; top: 0; z-index: 2;
+  }
+  td {
+    padding: 12px 16px; font-size: 13px; color: var(--text-light);
+    border-bottom: 1px solid rgba(243,237,226,0.7); vertical-align: middle;
+  }
+  tr:hover td { background: var(--gold-bg); }
+  tr.urg td { background: var(--red-bg); }
+  .uname { font-weight: 600; color: var(--text); }
+
+  .loc-b { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; }
+  .loc-b.thika { background: rgba(184,134,11,0.10); color: var(--gold); }
+  .loc-b.nairobi { background: rgba(59,111,160,0.10); color: var(--blue); }
+
+  .sb { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .sb.ok { background: var(--green-bg); color: var(--green); }
+  .sb.upgrade { background: var(--blue-bg); color: var(--blue); }
+  .sb.review { background: var(--amber-bg); color: var(--amber); }
+  .sb.replace { background: var(--red-bg); color: var(--red); }
+  .sd { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .sd.ok { background: var(--green); } .sd.upgrade { background: var(--blue); }
+  .sd.review { background: var(--amber); } .sd.replace { background: var(--red); }
+
+  .cc { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 15px; text-align: right; }
+
+  .tfoot {
+    padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--cream-dark); background: var(--cream);
+  }
+  .tfoot span { font-size: 12px; color: var(--text-muted); }
+  .tfoot .tot { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: var(--gold); }
+
+  footer { text-align: center; padding: 24px; font-size: 11px; color: var(--text-muted); }
+  footer strong { color: var(--brown-muted); }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  .an { animation: fadeUp 0.45s ease both; }
+  .d1{animation-delay:.05s} .d2{animation-delay:.1s} .d3{animation-delay:.15s}
+  .d4{animation-delay:.2s} .d5{animation-delay:.25s}
+
+  @media(max-width:900px) {
+    .cards { grid-template-columns: repeat(2,1fr); }
+    .sc-grid { grid-template-columns: 1fr; }
+    .sav { flex-direction: column; align-items: flex-start; }
+  }
+  @media(max-width:560px) {
+    .cards { grid-template-columns: 1fr; }
+    .hdr, .tbl-top, .scn-top { flex-direction: column; align-items: flex-start; }
+    .tabs { flex-wrap: wrap; }
+    .srch input { width: 100%; }
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--cream-dark); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div><h1>Thika Cloth Mills</h1><p>Computer Strategy Report</p></div>
+    </div>
+    <button class="dl-btn" onclick="exportCSV()">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Report
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs an d1">
+    <button class="tab on" onclick="setLoc('all',this)">All Offices</button>
+    <button class="tab" onclick="setLoc('thika',this)">Thika Factory</button>
+    <button class="tab" onclick="setLoc('nairobi',this)">Nairobi Office</button>
+  </div>
+
+  <div class="cards" id="cards"></div>
+  <div class="sav an d3" id="sav"></div>
+
+  <div class="scn an d4">
+    <div class="scn-top">
+      <div><div class="stitle">Cost Comparison</div><div class="sdesc">What if we upgrade smartly vs replace everything?</div></div>
+      <div class="tog">
+        <button class="on" id="tA" onclick="setSc('A')">Smart Upgrade</button>
+        <button id="tB" onclick="setSc('B')">Replace All</button>
+      </div>
+    </div>
+    <div id="scn"></div>
+  </div>
+
+  <div class="tbl-wrap an d5">
+    <div class="tbl-top">
+      <div class="stitle">All Computers</div>
+      <div class="srch">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search by name..." oninput="rTbl()" id="q">
+      </div>
+    </div>
+    <div class="legend">
+      <div class="leg"><div class="ldot" style="background:var(--green)"></div>Working Fine</div>
+      <div class="leg"><div class="ldot" style="background:var(--blue)"></div>Needs SSD Upgrade</div>
+      <div class="leg"><div class="ldot" style="background:var(--amber)"></div>Needs Review</div>
+      <div class="leg"><div class="ldot" style="background:var(--red)"></div>Needs Replacement</div>
+    </div>
+    <div class="pills">
+      <span class="pills-lbl">Show:</span>
+      <button class="pill on" onclick="setF('all',this)">All</button>
+      <button class="pill" onclick="setF('OK',this)">Working</button>
+      <button class="pill" onclick="setF('Upgrade',this)">Upgrade</button>
+      <button class="pill" onclick="setF('Review',this)">Review</button>
+      <button class="pill" onclick="setF('Replace',this)">Replace</button>
+    </div>
+    <div class="tscroll">
+      <table><thead><tr>
+        <th>Office</th><th>User</th><th>Computer</th><th>Status</th><th>What To Do</th><th style="text-align:right">Cost (KES)</th>
+      </tr></thead><tbody id="tb"></tbody></table>
+    </div>
+    <div class="tfoot">
+      <span id="cnt">0 computers</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span>Total:</span>
+        <span class="tot" id="tot">KES 0</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>Prepared by <strong>Augustine Mutua</strong> · IT Administrator · Thika Cloth Mills Ltd</footer>
+</main>
+
+<script>
+const A=[
+  {id:1,l:"Thika",u:"Folding",m:"HP ProDesk 600 G4",s:"i5 7th · 8GB",d:"SSD",c:"NONE",cn:"NEW",n:""},
+  {id:2,l:"Thika",u:"Enoch (HR)",m:"HP Prodesk 400 G4MT",s:"i5 7th · 8GB",d:"HDD",c:"NONE",cn:"NEW",n:""},
+  {id:3,l:"Thika",u:"HR 2",m:"HP Compaq Pro 6300",s:"i3 3rd · 4GB",d:"HDD",c:"LOW",cn:"OLD",n:""},
+  {id:4,l:"Thika",u:"Lucy (Design)",m:"HP Pro G2 Microtower",s:"i5 8th · 32GB",d:"SSD",c:"NONE",cn:"NEW",n:""},
+  {id:5,l:"Thika",u:"Server Room",m:"HP Proliant ML 110 G7",s:"i3 2nd · 6GB",d:"HDD",c:"LOW",cn:"OLD",n:"Server — assess separately"},
+  {id:6,l:"Thika",u:"Srinivassan (Mills Mgr)",m:"Dell 5410",s:"i5 10th · 8GB",d:"SSD",c:"NONE",cn:"NEW",n:""},
+  {id:7,l:"Thika",u:"Processing 1",m:"HP Prodesk",s:"i5 6th · 8GB",d:"SSD",c:"NONE",cn:"NEW",n:""},
+  {id:8,l:"Thika",u:"Processing 2",m:"HP Prodesk",s:"i5 7th · 8GB",d:"SSD",c:"NONE",cn:"NEW",n:""},
+  {id:9,l:"Thika",u:"Accounts",m:"Dell Latitude SFF",s:"Core 2 Duo · 4GB",d:"HDD",c:"NONE",cn:"NEW",n:""},
+  {id:10,l:"Thika",u:"Spinning 2",m:"HP Prodesk",s:"i5 5th · 4GB",d:"HDD",c:"LOW",cn:"OLD",n:"Using old replacement"},
+  {id:11,l:"Thika",u:"Regina (Main Office)",m:"HP Prodesk (Win 11)",s:"i5 9th · 16GB",d:"HDD",c:"HIGH",cn:"NEW",n:"Powerful but slow — needs SSD for Windows 11"},
+  {id:12,l:"Thika",u:"Murali (Electrical)",m:"HP Compaq 8100",s:"i5 1st · 4GB",d:"HDD",c:"LOW",cn:"OLD",n:"Using old replacement"},
+  {id:13,l:"Thika",u:"Purchase Dept",m:"HP Compaq dc7900",s:"Core 2 Duo · 4GB",d:"HDD",c:"HIGH",cn:"DEAD",n:"Computer is dead — using a borrowed laptop"},
+  {id:14,l:"Thika",u:"Ngugi (Spinning 1)",m:"HP Compaq 8100",s:"i5 1st · 4GB",d:"HDD",c:"HIGH",cn:"OLD",n:"Almost dead — needs immediate replacement"},
+  {id:15,l:"Thika",u:"Janar (General Mgr)",m:"HP 1040 G7 x360",s:"i7 11th · 4GB",d:"SSD",c:"NONE",cn:"NEW",n:""},
+  {id:16,l:"Thika",u:"HR 3",m:"HP Compaq 8100",s:"i5 1st · 4GB",d:"HDD",c:"LOW",cn:"OLD",n:""},
+  {id:17,l:"Thika",u:"Weaving 2",m:"HP Compaq 8100",s:"i5 2nd · 4GB",d:"HDD",c:"LOW",cn:"OLD",n:""},
+  {id:18,l:"Thika",u:"Weaving 1",m:"HP Compaq 8200",s:"i5 1st · 4GB",d:"HDD",c:"LOW",cn:"OLD",n:""},
+  {id:19,l:"Thika",u:"Health & Safety",m:"HP Compaq 8200",s:"i5 2nd · 4GB",d:"HDD",c:"LOW",cn:"OLD",n:""},
+  {id:20,l:"Nairobi",u:"Dennis",m:"HP Desktop",s:"i7 6th · 4GB",d:"HDD",c:"NONE",cn:"NEW",n:""},
+  {id:21,l:"Nairobi",u:"Joseph",m:"HP Desktop",s:"i5 8th · 8GB",d:"HDD",c:"NONE",cn:"NEW",n:""},
+  {id:22,l:"Nairobi",u:"Margaret",m:"HP Desktop",s:"i3 6th · 8GB",d:"HDD",c:"HIGH",cn:"OLD",n:"Heavy user — needs larger SSD"},
+  {id:23,l:"Nairobi",u:"Ireen (Accounts)",m:"HP Desktop",s:"i7 6th · 4GB",d:"HDD",c:"NONE",cn:"NEW",n:""},
+  {id:24,l:"Nairobi",u:"Consolata",m:"Dell Desktop",s:"i5 7th · 8GB",d:"HDD",c:"NONE",cn:"NEW",n:""},
+  {id:25,l:"Nairobi",u:"Anne",m:"HP Desktop",s:"i3 8th · 8GB",d:"HDD",c:"LOW",cn:"NEW",n:""},
+  {id:26,l:"Nairobi",u:"Beth",m:"HP Desktop",s:"i7 6th · 4GB",d:"HDD",c:"NONE",cn:"NEW",n:""},
+  {id:27,l:"Nairobi",u:"Sharon (Sales)",m:"HP Desktop",s:"Pentium Dual · 4GB",d:"HDD",c:"LOW",cn:"OLD",n:"Using old replacement"},
+  {id:28,l:"Nairobi",u:"Joan",m:"HP Desktop",s:"i7 7th · 4GB",d:"HDD",c:"HIGH",cn:"NEW",n:"Needs SSD immediately"},
+  {id:29,l:"Nairobi",u:"Virginia",m:"HP Elitebook",s:"i5 8th · 8GB",d:"SSD",c:"NONE",cn:"NEW",n:""},
+  {id:30,l:"Nairobi",u:"Caren",m:"HP Laptop",s:"i5 · 4GB",d:"HDD",c:"HIGH",cn:"OLD",n:"Beyond repair — total replacement needed"},
+  {id:31,l:"Nairobi",u:"Mitul",m:"HP x360 Touch",s:"i5 9th · 8GB",d:"SSD",c:"NONE",cn:"NEW",n:""},
+];
+
+function judge(a){
+  const hdd=a.d==='HDD',ssd=a.d==='SSD',nw=a.cn==='NEW',
+    old=['OLD','DEAD'].includes(a.cn)||a.cn.includes('OLD'),
+    dead=a.cn==='DEAD'||a.n.toLowerCase().includes('dead'),
+    hi=a.c==='HIGH',lo=a.c==='LOW',no=a.c==='NONE',
+    hvy=a.u.toLowerCase().includes('regina')||a.u.toLowerCase().includes('margaret');
+  let st,act,cost;
+  if(ssd&&no){st='OK';act='Working fine — no action needed';cost=0;}
+  else if(dead){st='Replace';act='Computer is dead — needs replacement';cost=40000;}
+  else if(hdd&&old&&hi){
+    if(a.n.toLowerCase().includes('almost dead')||a.n.toLowerCase().includes('total replacement')||a.n.toLowerCase().includes('beyond repair'))
+      {st='Replace';act='Too old to fix — needs replacement';cost=40000;}
+    else{st='Upgrade';act=hvy?'Install 512GB SSD (heavy user)':'Install 256GB SSD';cost=hvy?15000:9000;}
+  }
+  else if(hdd&&nw&&hi){st='Upgrade';act=hvy?'Install 512GB SSD (heavy user)':'Install 256GB SSD — will fix slowness';cost=hvy?15000:9000;}
+  else if(hdd&&nw&&lo){st='Upgrade';act='Install 256GB SSD — minor issues';cost=9000;}
+  else if(hdd&&old&&lo){st='Review';act='Assess first, then install 256GB SSD';cost=9000;}
+  else if(hdd&&nw&&no){st='OK';act='Working fine — SSD later if needed';cost=0;}
+  else if(hdd&&old&&no){st='Review';act='Assess condition, may need SSD';cost=9000;}
+  else{st='OK';act='Working fine — no action needed';cost=0;}
+  return{...a,st,act,cost};
+}
+
+let D=A.map(judge),loc='all',sc='A',sf='all';
+function fmt(n){return'KES '+n.toLocaleString();}
+function fl(){return loc==='all'?D:D.filter(a=>a.l.toLowerCase()===loc);}
+
+function rCards(){
+  const d=fl(),t=d.length,ok=d.filter(a=>a.st==='OK').length,
+    up=d.filter(a=>a.st==='Upgrade'||a.st==='Review').length,
+    rp=d.filter(a=>a.st==='Replace').length,
+    smart=d.reduce((s,a)=>s+a.cost,0),
+    full=(up+rp)*40000,sav=full-smart;
+
+  document.getElementById('cards').innerHTML=`
+    <div class="card an d1"><div class="card-lbl">Total Computers</div><div class="card-val" style="color:var(--brown)">${t}</div><div class="card-sub">${d.filter(a=>a.l==='Thika').length} Thika · ${d.filter(a=>a.l==='Nairobi').length} Nairobi</div></div>
+    <div class="card an d2"><div class="card-lbl">Working Fine</div><div class="card-val" style="color:var(--green)">${ok}</div><div class="card-sub">No action needed</div></div>
+    <div class="card an d3"><div class="card-lbl">Need Upgrade</div><div class="card-val" style="color:var(--blue)">${up}</div><div class="card-sub">${fmt(d.filter(a=>a.st==='Upgrade'||a.st==='Review').reduce((s,a)=>s+a.cost,0))}</div></div>
+    <div class="card an d4"><div class="card-lbl">Need Replacement</div><div class="card-val" style="color:var(--red)">${rp}</div><div class="card-sub">${fmt(rp*40000)}</div></div>`;
+
+  document.getElementById('sav').innerHTML=`
+    <div>
+      <div style="font-size:12px;color:var(--green);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Estimated Savings</div>
+      <div class="sav-amt">${fmt(sav)}</div>
+      <div style="font-size:13px;color:var(--text-light);margin-top:4px">By upgrading SSDs instead of buying new computers</div>
+    </div>
+    <div class="sav-cols">
+      <div class="sav-col"><small>Smart Strategy</small><span style="color:var(--blue)">${fmt(smart)}</span></div>
+      <div class="sav-col"><small>If We Replace All</small><span style="color:var(--red)">${fmt(full)}</span></div>
+      <div class="sav-col"><small>We Save</small><span style="color:var(--green)">${full>0?Math.round(sav/full*100):0}%</span></div>
+    </div>`;
+}
+
+function rSc(){
+  const d=fl(),ac=d.filter(a=>a.st!=='OK'),
+    smart=ac.reduce((s,a)=>s+a.cost,0),full=ac.length*40000,sav=full-smart;
+  if(sc==='A'){
+    const ss=ac.filter(a=>a.st==='Upgrade'||a.st==='Review'),rr=ac.filter(a=>a.st==='Replace');
+    document.getElementById('scn').innerHTML=`<div class="sc-grid">
+      <div class="sc-box" style="background:var(--blue-bg);border:1px solid var(--blue-border)"><div class="sc-lbl" style="color:var(--blue)">SSD Upgrades</div><div class="sc-val" style="color:var(--text)">${ss.length} computers</div><div class="sc-sub" style="color:var(--text-light)">${fmt(ss.reduce((s,a)=>s+a.cost,0))}</div></div>
+      <div class="sc-box" style="background:var(--red-bg);border:1px solid var(--red-border)"><div class="sc-lbl" style="color:var(--red)">Replacements</div><div class="sc-val" style="color:var(--text)">${rr.length} computers</div><div class="sc-sub" style="color:var(--text-light)">${fmt(rr.length*40000)}</div></div>
+      <div class="sc-box" style="background:var(--green-bg);border:1px solid var(--green-border)"><div class="sc-lbl" style="color:var(--green)">Total Cost</div><div class="sc-val" style="color:var(--green)">${fmt(smart)}</div><div class="sc-sub" style="color:var(--text-light)">Saves ${fmt(sav)}</div></div>
+    </div>`;
+  } else {
+    document.getElementById('scn').innerHTML=`<div class="sc-grid">
+      <div class="sc-box" style="background:var(--red-bg);border:1px solid var(--red-border)"><div class="sc-lbl" style="color:var(--red)">Replace All Cost</div><div class="sc-val" style="color:var(--red)">${fmt(full)}</div><div class="sc-sub" style="color:var(--text-light)">${ac.length} computers × KES 40,000</div></div>
+      <div class="sc-box" style="background:var(--blue-bg);border:1px solid var(--blue-border)"><div class="sc-lbl" style="color:var(--blue)">Smart Strategy Cost</div><div class="sc-val" style="color:var(--blue)">${fmt(smart)}</div><div class="sc-sub" style="color:var(--text-light)">Upgrades + only necessary replacements</div></div>
+      <div class="sc-box" style="background:var(--amber-bg);border:1px solid var(--amber-border)"><div class="sc-lbl" style="color:var(--amber)">Money Wasted</div><div class="sc-val" style="color:var(--amber)">${fmt(sav)}</div><div class="sc-sub" style="color:var(--text-light)">${full>0?Math.round(sav/full*100):0}% unnecessary spending</div></div>
+    </div>`;
+  }
+}
+
+function rTbl(){
+  let d=fl();
+  if(sf!=='all')d=d.filter(a=>a.st===sf);
+  const q=(document.getElementById('q')?.value||'').toLowerCase();
+  if(q)d=d.filter(a=>a.u.toLowerCase().includes(q)||a.m.toLowerCase().includes(q));
+  const sb=s=>{const m={OK:'ok',Upgrade:'upgrade',Review:'review',Replace:'replace'},
+    lb={OK:'Working',Upgrade:'Upgrade',Review:'Review',Replace:'Replace'};
+    return`<span class="sb ${m[s]}"><span class="sd ${m[s]}"></span>${lb[s]}</span>`;};
+
+  document.getElementById('tb').innerHTML=d.map(a=>`
+    <tr class="${a.st==='Replace'?'urg':''}">
+      <td><span class="loc-b ${a.l.toLowerCase()}">${a.l}</span></td>
+      <td><span class="uname">${a.u}</span></td>
+      <td style="font-size:12px;color:var(--text-muted)">${a.m}</td>
+      <td>${sb(a.st)}</td>
+      <td style="font-size:12px;max-width:220px">${a.act}${a.n?'<br><span style="font-size:11px;color:var(--text-muted);font-style:italic">'+a.n+'</span>':''}</td>
+      <td class="cc" style="color:${a.cost>=40000?'var(--red)':a.cost>0?'var(--gold)':'var(--text-muted)'}">${a.cost>0?fmt(a.cost):'—'}</td>
+    </tr>`).join('');
+  document.getElementById('cnt').textContent=`${d.length} of ${fl().length} computers`;
+  document.getElementById('tot').textContent=fmt(d.reduce((s,a)=>s+a.cost,0));
+}
+
+function setLoc(v,b){loc=v;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');rAll();}
+function setSc(v){sc=v;document.getElementById('tA').classList.toggle('on',v==='A');document.getElementById('tB').classList.toggle('on',v==='B');rSc();}
+function setF(v,b){sf=v;document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));b.classList.add('on');rTbl();}
+function rAll(){rCards();rSc();rTbl();}
+
+function exportCSV(){
+  const h=['Office','User','Computer','Status','Action','Cost (KES)'];
+  const r=D.map(a=>[a.l,a.u,a.m,a.st,a.act,a.cost]);
+  const csv=[h,...r].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const b=new Blob([csv],{type:'text/csv'}),u=URL.createObjectURL(b),
+    a=document.createElement('a');a.href=u;a.download='tcm_computer_report.csv';a.click();URL.revokeObjectURL(u);
+}
+
+rAll();
+</script>
+</body>
+</html>
